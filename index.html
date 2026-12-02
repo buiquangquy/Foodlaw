@@ -432,6 +432,74 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
   .results-grid{grid-template-columns:1fr}
 }
 
+/* ═══ v5.3 — GIAO DIỆN ĐIỆN THOẠI (≤768px) ═══ */
+.mob-only{display:none}
+.mode-strip{display:contents}
+#mobBackdrop{display:none}
+@media(max-width:768px){
+  html,body{max-width:100vw;overflow-x:hidden}
+  .app{grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw}
+  .main-layout,.main-content,.search-area,header{min-width:0;max-width:100vw}
+  header > *{min-width:0}
+  .mob-only{display:flex}
+  /* Header 2 dòng: dòng 1 = ☰ + logo + ngôn ngữ + nút; dòng 2 = các chế độ (vuốt ngang) */
+  header{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px 8px}
+  .logo-mark svg{width:46px;height:28px}
+  .logo-text .brand{font-size:13px;line-height:1.15}
+  .logo-text .sub{display:none}
+  header > div[style*="margin-left:16px"]{margin-left:auto !important}
+  .header-center{display:none}
+  .header-actions{display:contents}
+  .header-actions .btn-icon{width:38px;height:38px;order:2}
+  .mode-strip{order:10;flex:0 0 100%;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mode-strip::-webkit-scrollbar{display:none}
+  .mode-badge{padding:8px 12px;font-size:12px;flex:0 0 auto}
+  /* Layout 1 cột */
+  .main-layout{display:block;min-height:0}
+  .main-content{overflow:visible}
+  /* Hai cột bên → ngăn kéo trượt */
+  .sidebar-left,.sidebar-right{display:flex !important;flex-direction:column;position:fixed;top:0;bottom:0;width:86vw;max-width:340px;z-index:300;overflow-y:auto;transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom)}
+  .sidebar-left{left:0;transform:translateX(-105%)}
+  .sidebar-right{right:0;transform:translateX(105%);display:block !important}
+  body.mob-left .sidebar-left{transform:none}
+  body.mob-right .sidebar-right{transform:none}
+  body.mob-left #mobBackdrop,body.mob-right #mobBackdrop{display:block;position:fixed;inset:0;background:rgba(5,12,22,.6);z-index:290}
+  .mob-drawer-close{display:flex;justify-content:flex-end;padding:8px 10px 0}
+  .mob-drawer-close button{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:18px}
+  .folder-item{padding:12px 10px}
+  /* Tìm kiếm */
+  .search-area{padding:12px 12px 0}
+  .search-mode-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+  .tab{padding:8px 2px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
+  .search-input{font-size:16px;padding:13px 46px 13px 12px}
+  .search-hint{font-size:11px}
+  /* Mọi lưới 2–4 cột → 1–2 cột (kể cả style gắn trực tiếp trong HTML sinh ra) */
+  .results-grid,[style*="grid-template-columns:1fr 1fr"]:not(#analysisModesGrid),[style*="grid-template-columns:120px 1fr"]{grid-template-columns:1fr !important}
+  [style*="grid-template-columns:1fr 1fr 1fr"],[style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr !important}
+  .sku-grid{grid-template-columns:1fr 1fr !important}
+  .intent-choices{grid-template-columns:1fr}
+  /* Bảng rộng → cuộn ngang trong khung */
+  .main-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .nip-subtab{padding:9px 12px;white-space:nowrap}
+  [style*="display:flex"][style*="flex-wrap"]{min-width:0}
+  /* Hộp thoại */
+  .ob-modal,.popup,.settings-panel,.settings-modal{width:96vw !important;max-width:96vw !important;max-height:92vh !important;overflow-y:auto}
+  .setting-row{grid-template-columns:34px 1fr}
+  .setting-input,input,select,textarea{font-size:16px}
+  /* Nút dễ bấm */
+  button,.btn,.tab{min-height:36px}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:480px){
+  .logo-text{display:none}
+  header > div[style*="margin-left:16px"] button{padding:3px 8px !important}
+  .header-actions .btn-icon{width:36px;height:36px}
+}
+@media(max-width:380px){
+  .logo-text .brand{font-size:12px}
+  .sku-grid{grid-template-columns:1fr !important}
+}
+
 /* Animations */
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .fade-in{animation:fadeIn .3s ease forwards}
@@ -503,10 +571,12 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 </style>
 </head>
 <body>
+<div id="mobBackdrop" onclick="mobClose()"></div>
 <div class="app">
 
 <!-- ── HEADER ── -->
 <header>
+  <button class="btn-icon mob-only" onclick="mobOpen('left')" title="Thư mục & lịch sử" style="order:0">☰</button>
   <div class="logo" onclick="goHome()" style="cursor:pointer" title="Về trang chủ / Home">
     <div class="logo-mark" style="background:transparent;padding:0;overflow:visible;width:auto;height:auto">
   <svg width="72" height="44" viewBox="0 0 72 44" style="display:block">
@@ -540,11 +610,13 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <div class="header-center"></div>
   <div class="header-actions">
+    <div class="mode-strip">
     <span id="modeKeyword" class="mode-badge active" onclick="setMode('keyword')">🔍 Tra cứu</span>
     <span id="modeSKU" class="mode-badge inactive" onclick="setMode('sku')">📋 Checklist SKU</span>
     <span id="modeEngine" class="mode-badge active" onclick="toggleEngine()" title="Chuyển AI ↔ Database-only. DB-only chạy không cần Gemini.">⚡ AI</span>
     <span id="modeFastness" class="mode-badge inactive" onclick="toggleFastMode()" title="Chính xác: AI hỏi lại nếu câu hỏi mơ hồ, có thể gợi ý 2-4 hướng hiểu để chọn đúng ý trước khi tra — CHẬM hơn 1 bước nhưng ĐÚNG trọng tâm hơn. Nhanh: bỏ qua bước này, tra ngay.">🎯 Chính xác</span>
     <span id="modeDoubleCheck" class="mode-badge inactive" onclick="toggleDoubleCheck()" title="Sau khi tra xong, hỏi thêm 1 lượt AI theo KIẾN THỨC CHUNG (không đọc Drive DB), rồi đối chiếu 2 câu trả lời — báo cho bạn biết nếu database có thể thiếu/lệch so với kiến thức chung. Tốn thêm 1 lượt gọi Gemini mỗi lần tra — chỉ chạy ở chế độ AI (không chạy ở DB-only).">🔍 Đối chiếu AI</span>
+    </div>
     <button class="btn-icon" title="Bookmark" onclick="toggleBookmarks()">🔖</button>
     <button class="btn-icon" title="Export" onclick="exportReport()">⬇️</button>
     <button class="btn-icon" title="Cài đặt" onclick="openSettings()">⚙️</button>
@@ -556,6 +628,7 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <!-- SIDEBAR LEFT -->
   <aside class="sidebar-left scrollbar-style">
+    <div class="mob-drawer-close mob-only"><button onclick="mobClose()" aria-label="Đóng">✕</button></div>
     <div class="sidebar-section">
       <div class="sidebar-title">Database Folders</div>
       <div id="folderList">
@@ -676,7 +749,7 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
         <div id="nipContent" style="display:none">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
             <div style="font-weight:700;font-size:15px">🔐 NIP Compliance Checker</div>
-            <span style="font-size:11px;opacity:.6">· v5.1 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
+            <span style="font-size:11px;opacity:.6">· v5.3 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
             <button onclick="nipLock()" style="margin-left:auto;font-size:11px;padding:5px 10px;border:1px solid var(--border,#2a3f55);border-radius:6px;background:transparent;color:inherit;cursor:pointer">🔒 Khoá lại</button>
           </div>
           <div class="nip-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
@@ -803,6 +876,7 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <!-- SIDEBAR RIGHT -->
   <aside class="sidebar-right scrollbar-style">
+    <div class="mob-drawer-close mob-only"><button onclick="mobClose()" aria-label="Đóng">✕</button></div>
     <div class="sidebar-section">
       <div class="sidebar-title">Bookmarks</div>
       <div id="bookmarkList">
@@ -926,10 +1000,10 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
       <div class="setting-group">
         <div class="setting-label">Gemini API Key <span style="font-weight:400;opacity:.6">(có thể thêm nhiều key dự phòng)</span></div>
         <textarea id="apiKeyInput" class="setting-input" rows="2" placeholder="AIza... (mỗi key 1 dòng, hoặc cách nhau bằng dấu phẩy)" style="resize:vertical;font-family:inherit"></textarea>
-        <div class="setting-desc">Lấy tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> · Miễn phí với Gemini 2.5 Flash · Nhập ≥2 key (mỗi key 1 dòng) → hệ thống tự chuyển sang key khác khi 1 key hết quota, không cần tự thử lại thủ công.</div>
+        <div class="setting-desc">Lấy tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> · Miễn phí theo hạn mức của Google · Nhập ≥2 key (mỗi key 1 dòng) → hệ thống tự chuyển sang key khác khi 1 key hết quota, không cần tự thử lại thủ công.</div>
       </div>
 
-      <div class="setting-group">
+      <div class="setting-group" style="display:none">
         <div class="setting-label">Google Drive Folder IDs (A–F)</div>
         <div class="setting-desc" style="margin-bottom:10px">Mở folder trong Drive → copy ID từ URL: drive.google.com/drive/folders/<strong style="color:var(--gold)">FOLDER_ID</strong></div>
         <div class="setting-row">
@@ -1049,15 +1123,27 @@ const DRIVE_FOLDER_IDS = {
   Other: '1dmwUW1LJtYlcfK3lhKYzDxPUCpVu9AQp'
 };
 
+// v5.1 — Cấu trúc Drive thật hiện chỉ có 4 nhóm (A. Nen tang 2026 · B. Chi tieu an toan · C. Tham chieu · D. Khac).
+// Bảng này CHỈ là chữ tạm khi chưa tải được Drive index; tên/khoá thật luôn lấy từ driveIndex.folders.
 const FOLDER_META = {
-  A: { name_vi: 'Luật nền tảng',           name_en: 'Foundation Laws' },
-  B: { name_vi: 'Nghị định chính',          name_en: 'Decrees' },
-  C: { name_vi: 'Nghị quyết',               name_en: 'Resolutions' },
-  D: { name_vi: 'Ghi nhãn hàng hóa',        name_en: 'Labelling' },
-  E: { name_vi: 'Kiểm nghiệm / QCVN',       name_en: 'Testing / QCVN' },
-  F: { name_vi: 'Claim / QC nhãn',          name_en: 'Claims & Ads' },
-  Other: { name_vi: 'Văn bản mới',          name_en: 'New / Updates' }
+  A: { name_vi: 'Nền tảng 2026',            name_en: 'Foundation 2026' },
+  B: { name_vi: 'Chỉ tiêu an toàn',         name_en: 'Safety criteria' },
+  C: { name_vi: 'Tham chiếu',               name_en: 'References' },
+  D: { name_vi: 'Khác',                     name_en: 'Other' }
 };
+// v5.1 — chỉ giữ các nhóm CÓ THẬT trong Drive index; khoá lạ (vd E, F cũ do AI/regex đoán) → bỏ; rỗng → tìm toàn bộ.
+function _validFolders_(folders) {
+  if (!folders || !folders.length || folders.includes('all')) return ['all'];
+  const real = (driveIndex && driveIndex.folders) ? Object.keys(driveIndex.folders) : null;
+  if (!real) return ['all'];
+  const ok = folders.filter(k => real.indexOf(k) >= 0);
+  return ok.length ? ok : ['all'];
+}
+function _folderPromptList_() {
+  const fo = (driveIndex && driveIndex.folders) ? driveIndex.folders : null;
+  if (!fo) return '"all"';
+  return Object.keys(fo).map(k => k + '=' + (fo[k].name_vi || k)).join(', ');
+}
 
 // Load from localStorage
 function loadState() {
@@ -1764,10 +1850,14 @@ function mapSemToFiles(results) {
   if (!results || !driveIndex || !driveIndex.files) return [];
   const byId = {};
   driveIndex.files.forEach(f => { byId[f.id] = f; });
-  const out = [], seen = {};
+  const out = [], seen = {}, nameKey = {};
   results.forEach(r => {
     const f = byId[r.id];
     if (!f) return;
+    // v5.1 — Drive có nhiều bản cùng tên (vd 2 bản 15_2018_ND-CP): gộp theo tên file (bỏ đuôi) để không hiện/đọc lặp 5 lần
+    const nk = String(f.name || '').replace(/\.[^.]+$/, '').toLowerCase();
+    if (nameKey[nk] && nameKey[nk] !== r.id) { const first = nameKey[nk]; if (r.label && seen[first] && seen[first]._semLabels.indexOf(r.label) < 0) seen[first]._semLabels.push(r.label); return; }
+    nameKey[nk] = nameKey[nk] || r.id;
     if (seen[r.id]) {                                   // v5.0 — cùng file: gom thêm Điều, không nhân đôi file
       const o = seen[r.id];
       if (r.label && o._semLabels.indexOf(r.label) < 0) o._semLabels.push(r.label);
@@ -1879,14 +1969,9 @@ function localTokenize(raw) {
   return { keywords, numbers, norm };
 }
 function detectFoldersLocal(rawNorm) {
-  const t = rawNorm, f = new Set();
-  if (/nhan|ghi nhan|nip|nhan phu|thanh phan|ingredient|label/.test(t)) f.add('D');
-  if (/kiem nghiem|chi tieu|xet nghiem|test|qcvn|tcvn|gioi han|dung sai|histamine|kim loai|vi sinh|microbio/.test(t)) f.add('E');
-  if (/claim|logo|quang cao|organic|halal|gluten|chung nhan/.test(t)) f.add('F');
-  if (/cong bo|nghi dinh|ho so|tu cong bo|dang ky ban cong bo/.test(t)) f.add('B');
-  if (/luat|attp|an toan thuc pham/.test(t)) f.add('A');
-  if (/nghi quyet/.test(t)) f.add('C');
-  return f.size ? [...f] : ['all'];
+  // v5.1 — bản cũ đoán nhóm A–F theo cấu trúc Drive đã bỏ (D=nhãn, E=kiểm nghiệm, F=claim...) → lọc nhầm/rỗng.
+  // Cấu trúc hiện tại chia theo nguồn chứ không theo chủ đề, nên luôn tìm toàn bộ; xếp hạng do semantic search lo.
+  return ['all'];
 }
 // Build a local "intent" object so the AI path can skip the extra Gemini call
 function buildLocalIntent(raw) {
@@ -1911,6 +1996,7 @@ function makeExcerpt(summary, terms) {
 }
 // Score every file diacritic-insensitively; works even when extract_ok = false
 function localRankFiles(raw, folders) {
+  folders = _validFolders_(folders);
   const { keywords, numbers } = localTokenize(raw);
   const terms = keywords;
   const wantFolders = (folders && folders.length && !folders.includes('all')) ? folders : null;
@@ -1946,6 +2032,7 @@ function localRankFiles(raw, folders) {
 // Khi không khớp từ khoá → trả về các file trong nhóm liên quan để duyệt thủ công
 function browseFolders(folders) {
   if (!driveIndex || !driveIndex.files) return [];
+  folders = _validFolders_(folders);
   const want = (folders && folders.length && !folders.includes('all')) ? folders : null;
   let pool = want ? driveIndex.files.filter(f => want.includes(f.folder)) : driveIndex.files;
   if (!pool.length) pool = driveIndex.files;
@@ -2157,15 +2244,14 @@ Hãy:
    (không lặp lại ý nhau) — vd 1 hướng về nội dung ghi nhãn, 1 hướng về mức xử phạt nếu sai, 1 hướng về
    thủ tục cần làm... tuỳ câu hỏi cụ thể.
 4. Mỗi phần tử: "label" là tên ngắn gọn (dưới 12 từ) để người dùng chọn nhanh, "intent_vi"/"intent_en"
-   là câu hỏi pháp lý đầy đủ đã tái diễn đạt rõ ràng, "folders" (A=Luật nền tảng, B=Nghị định/xử phạt,
-   C=Nghị quyết, D=Ghi nhãn, E=Kiểm nghiệm/test, F=Claim/Quảng cáo), "related_docs", "keywords".
+   là câu hỏi pháp lý đầy đủ đã tái diễn đạt rõ ràng, "folders" (chỉ chọn trong các nhóm thật: ${_folderPromptList_()}; nếu không chắc thì để ["all"]), "related_docs", "keywords".
 
 Trả về JSON:
 {
   "interpretations": [
     { "label": "Tên ngắn cho lựa chọn này",
       "intent_vi": "Câu hỏi tiếng Việt rõ ràng", "intent_en": "Clear English question",
-      "folders": ["D","E"], "related_docs": ["NĐ 37/2026","TT 30/2026"], "keywords": ["nhãn phụ","cá ngừ","nhập khẩu"] }
+      "folders": ["all"], "related_docs": ["NĐ 37/2026","TT 30/2026"], "keywords": ["nhãn phụ","cá ngừ","nhập khẩu"] }
   ]
 }`;
 
@@ -2274,7 +2360,7 @@ async function confirmIntent() {
       const semQuery = [intent.intent_vi, intent.intent_en, state.currentQuery].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3).join('||');
       // v4.24 — A2: câu hỏi trải nhiều lĩnh vực (≥2 folder phát hiện được) cần nhiều văn bản đại diện
       // hơn để không bỏ sót góc độ nào — nới k từ 5 lên 9 trong trường hợp này.
-      const semK = (intent.folders || []).filter(x => x !== 'all').length >= 2 ? 18 : 12;   // v5.0 — k tính theo MẢNH (≤3 mảnh/văn bản)
+      const semK = _validFolders_(intent.folders).filter(x => x !== 'all').length >= 2 ? 18 : 12;   // v5.0 — k tính theo MẢNH (≤3 mảnh/văn bản)
       const sem = await semanticSearchGAS(semQuery, semK);
       const semFiles = sem ? mapSemToFiles(sem) : [];
       // v4.24 — B2: nhớ lại đã dùng semantic hay rơi về keyword, để banner kết quả hiển thị đúng mức độ
@@ -2527,6 +2613,7 @@ function updateFolderCounts() {
 // Search the Drive index for files matching keywords
 function searchDriveIndex(keywords, folders) {
   if (!driveIndex || !driveIndex.files) return [];
+  folders = _validFolders_(folders);
   const terms = keywords.map(k => k.toLowerCase());
   let files = driveIndex.files;
 
@@ -2724,13 +2811,7 @@ function buildFolderContext(folders) {
 
   // 3. Chưa TỪNG kết nối Drive thành công lần nào (vd lần đầu mở app mà không có mạng) → dùng danh sách
   // viết cứng làm phao cứu sinh cuối cùng. CÓ THỂ LỖI THỜI — chỉ nên tới đây khi nhánh 1 và 2 đều không có.
-  return `⚠️ Chưa từng kết nối Drive DB thành công — danh sách dưới đây viết cứng trong code, có thể đã lỗi thời:
-Folder A (Luật nền tảng): Luật ATTP 55/2010/QH12, VB HN 61/VBHN-VPQH 2025
-Folder B (Nghị định): NĐ 15/2018, NĐ 46/2026 (tạm ngưng), NĐ 115/2018, NĐ 124/2021, NĐ 09/2016, NĐ 37/2026 (ghi nhãn), NĐ 43/2017 (hết HLực), NĐ 111/2021 (hết HLực)
-Folder C (Nghị quyết): NQ 66.13/2026 (tạm ngưng), NQ 15/2026 (tạm ngưng NĐ 46)
-Folder D (Ghi nhãn): NĐ 37/2026, TT 29/2023/TT-BYT (NIP bắt buộc 01/01/2026), TT 18/2022 (organic VN)
-Folder E (Kiểm nghiệm): QCVN 8-1:2011, QCVN 8-2:2011, QCVN 8-3:2012, TT 24/2019 (phụ gia), TCVN 6388:2006 (cá ngừ), TCVN 6391:2008 (cá hộp), TCVN 5305:2008 (cà chua), TCVN 12040:2017 (pasta), TCVN 7397:2014 (tương ớt), QĐ 46/2007
-Folder F (Claim/QC): CAC/GL 23-1997, CXS 118-1979 (gluten-free), CAC/GL 32-1999 (organic), CAC/GL 24-1997 (halal), NĐ 15/2018 Đ27-29, NĐ 181/2013`;
+  return '⚠️ Chưa kết nối được Drive DB (chưa có danh sách văn bản). Không có dữ liệu để đối chiếu — hãy kết nối lại rồi tra cứu.';
 }
 
 // ══════════════════════════════════════════════════════════
@@ -4374,9 +4455,20 @@ function replayBookmark(i) {
 }
 
 function toggleBookmarks() {
+  if (window.matchMedia('(max-width:768px)').matches) { mobOpen(document.body.classList.contains('mob-right') ? '' : 'right'); return; }
   const sidebar = document.querySelector('.sidebar-right');
   sidebar.scrollIntoView ? sidebar.scrollIntoView({behavior:'smooth'}) : null;
 }
+// v5.3 — ngăn kéo trên điện thoại
+function mobOpen(side) {
+  document.body.classList.remove('mob-left', 'mob-right');
+  if (side === 'left' || side === 'right') document.body.classList.add('mob-' + side);
+}
+function mobClose() { document.body.classList.remove('mob-left', 'mob-right'); }
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('.sidebar-left .folder-item, #historyList > *, .sidebar-right .bookmark-item')) setTimeout(mobClose, 50);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mobClose(); });
 
 function exportReport() {
   if (!window._currentResult) { alert('Chưa có kết quả để xuất'); return; }
@@ -5968,7 +6060,7 @@ function guide2RenderLegal(){
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   v5.1 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
+   v5.3 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
    Toàn bộ dữ liệu lấy từ Google Sheet qua GAS (DB là nguồn gốc). Cần GAS: DGM_Pipeline_GAS.gs + DGM_Timeline_GAS.gs.
    Ghi/sửa cần mật khẩu biên tập cấp 2 (hỏi 1 lần/phiên).
    ═══════════════════════════════════════════════════════════════════════════ */
