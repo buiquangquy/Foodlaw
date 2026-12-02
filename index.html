@@ -749,7 +749,7 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
         <div id="nipContent" style="display:none">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
             <div style="font-weight:700;font-size:15px">🔐 NIP Compliance Checker</div>
-            <span style="font-size:11px;opacity:.6">· v5.3 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
+            <span style="font-size:11px;opacity:.6">· v5.4 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
             <button onclick="nipLock()" style="margin-left:auto;font-size:11px;padding:5px 10px;border:1px solid var(--border,#2a3f55);border-radius:6px;background:transparent;color:inherit;cursor:pointer">🔒 Khoá lại</button>
           </div>
           <div class="nip-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
@@ -886,19 +886,8 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
     <div class="sidebar-section">
       <div class="sidebar-title">Cảnh báo / Updates</div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.5">
-        <div style="padding:8px 0;border-bottom:1px solid var(--border2)">
-          <div style="font-size:10px;color:var(--red);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">⚠️ DEADLINE</div>
-          <div>HSCB gia hạn trước <strong>27/01/2027</strong></div>
-        </div>
-        <div style="padding:8px 0;border-bottom:1px solid var(--border2)">
-          <div style="font-size:10px;color:var(--amber);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">📋 HIỆU LỰC</div>
-          <div>NIP bắt buộc 100% SKU từ <strong>01/01/2026</strong></div>
-        </div>
-        <div style="padding:8px 0">
-          <div style="font-size:10px;color:var(--blue);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">🔄 TẠM NGƯNG</div>
-          <div>NĐ 46/2026 + NQ 66.13 đang tạm ngưng (NQ 15/2026)</div>
-        </div>
+      <div id="homeUpdates" style="font-size:12px;color:var(--text2);line-height:1.5">
+        <div style="font-size:11px;color:var(--text3);text-align:center;padding:12px">Đang tải cập nhật từ sổ văn bản…</div>
       </div>
     </div>
 
@@ -1800,13 +1789,54 @@ async function callGemini(prompt, systemPrompt='', imageData=null, preferModel='
 // viện chuẩn không nói chuyện với nhau — 1 văn bản hết hiệu lực trong sổ vẫn có thể bị AI trích dẫn ở
 // tab tra cứu mà không cảnh báo gì (xem review_tra_cuu.md mục B3).
 let legalStatusList = null; // [{so, status, stale}] hoặc null nếu chưa tải/tải lỗi
+/* ---------- v5.4 — Cột phải trang chủ: cập nhật tự động từ sổ văn bản (20_Legal_Register) ---------- */
+function _huDate(d){ d=String(d||'').trim(); if(!d) return null; var m=d.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return {y:+m[1],key:m[1]+m[2]+m[3],txt:m[3]+'/'+m[2]+'/'+m[1]}; var m2=d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m2){ var dd=('0'+m2[1]).slice(-2),mm=('0'+m2[2]).slice(-2); return {y:+m2[3],key:m2[3]+mm+dd,txt:dd+'/'+mm+'/'+m2[3]}; } return null; }
+function _huRow(x){
+  var bh=_huDate(x.bh), hl=_huDate(x.hl);
+  var V='<span style="opacity:.55;font-style:italic">Vacant</span>';
+  var st=legalIsStale(x)?'<span style="color:var(--red)">● '+_esc(x.label||x.status)+'</span>':(legalIsWarn(x)?'<span style="color:var(--amber)">● '+_esc(x.label||x.status)+'</span>':'');
+  return '<div style="padding:7px 0;border-bottom:1px solid var(--border2);cursor:pointer" onclick="quickSearch(\''+String(x.so||'').replace(/\\/g,'').replace(/'/g,'')+'\')" title="Bấm để tra văn bản này">'
+    +'<div style="font-weight:600;color:var(--text)">'+_esc(x.so||x.id)+(x.loai?' <span style="font-weight:400;font-size:10px;opacity:.65">· '+_esc(x.loai)+'</span>':'')+'</div>'
+    +(x.ten?'<div style="font-size:11px;opacity:.85">'+_esc(String(x.ten).slice(0,110))+'</div>':'')
+    +'<div style="font-size:10px;font-family:\'IBM Plex Mono\',monospace;opacity:.8;margin-top:2px">Ban hành: '+(bh?bh.txt:V)+' · Hiệu lực: '+(hl?hl.txt:V)+'</div>'
+    +(st?'<div style="font-size:10px;margin-top:1px">'+st+'</div>':'')
+    +'</div>';
+}
+function _esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function renderHomeUpdates(){
+  var box=document.getElementById('homeUpdates'); if(!box) return;
+  var list=(typeof legalStatusList!=='undefined' && Array.isArray(legalStatusList))?legalStatusList:null;
+  if(!list){ box.innerHTML='<div style="font-size:11px;color:var(--text3);text-align:center;padding:12px">Chưa tải được sổ văn bản (kiểm tra Web App URL trong ⚙️).</div>'; return; }
+  var yr=new Date().getFullYear();
+  var T=function(txt,color){ return '<div style="font-size:10px;color:'+color+';font-family:\'IBM Plex Mono\',monospace;margin:8px 0 2px">'+txt+'</div>'; };
+  // 1) Cảnh báo theo TRẠNG THÁI trong sổ (tạm ngưng / hết hiệu lực / thay thế / sửa đổi…)
+  var alerts=list.filter(function(x){ return legalIsStale(x)||legalIsWarn(x); }).slice(0,6);
+  // 2) Văn bản có ngày ban hành hoặc hiệu lực trong năm hiện tại
+  var seen={}; alerts.forEach(function(x){ seen[x.id]=1; });   // mỗi văn bản chỉ hiện 1 lần trong cột
+  var thisYear=list.filter(function(x){ var b=_huDate(x.bh),h=_huDate(x.hl); return !seen[x.id]&&((b&&b.y===yr)||(h&&h.y===yr)); })
+    .sort(function(a,b){ var ka=(_huDate(a.hl)||_huDate(a.bh)).key, kb=(_huDate(b.hl)||_huDate(b.bh)).key; return kb<ka?-1:kb>ka?1:0; }).slice(0,8);
+  // 3) Mới ban hành nhất (không phụ thuộc năm) — chỉ xếp hạng văn bản CÓ ngày ban hành
+  thisYear.forEach(function(x){ seen[x.id]=1; });
+  var latest=list.filter(function(x){ return !seen[x.id]&&_huDate(x.bh); })
+    .sort(function(a,b){ var ka=_huDate(a.bh).key, kb=_huDate(b.bh).key; return kb<ka?-1:kb>ka?1:0; }).slice(0,5);
+  var noDate=list.filter(function(x){ return !_huDate(x.bh) && !_huDate(x.hl); }).length;
+  var h='';
+  if(alerts.length) h+=T('⚠️ CẦN LƯU Ý (theo trạng thái trong sổ)','var(--red)')+alerts.map(_huRow).join('');
+  h+=T('📅 QUAN TRỌNG NĂM '+yr,'var(--amber)')+(thisYear.length?thisYear.map(_huRow).join(''):'<div style="font-size:11px;color:var(--text3);padding:6px 0">Chưa có văn bản nào ghi ngày trong năm '+yr+'.</div>');
+  if(latest.length) h+=T('🆕 BAN HÀNH GẦN ĐÂY (ngoài các mục trên)','var(--blue)')+latest.map(_huRow).join('');
+  h+='<div style="font-size:10px;color:var(--text3);margin-top:8px">Nguồn: 20_Legal_Register · '+list.length+' văn bản'+(noDate?(' · '+noDate+' chưa có ngày (Vacant — tự tra thêm)'):'')+'. Ô trống = Vacant.</div>';
+  box.innerHTML=h;
+}
+
 async function loadLegalStatus() {
-  if (!state.gasWebAppUrl || legalStatusList) return;
+  if (!state.gasWebAppUrl) { try { renderHomeUpdates(); } catch (e0) {} return; }
+  if (legalStatusList) { try { renderHomeUpdates(); } catch (e0) {} return; }
   try {
     const res = await fetch(state.gasWebAppUrl + '?action=legalstatus');
     const j = await res.json();
     if (j && j.ok && Array.isArray(j.items)) legalStatusList = j.items;
   } catch (e) { console.warn('[DGM legalstatus] lỗi: ' + e.message); }
+  try { renderHomeUpdates(); } catch (e2) {}
 }
 // So khớp doc_id (định dạng AI ghi, vd "NĐ 37/2026/NĐ-CP") với so_hiệu trong sổ (vd "37/2026/NĐ-CP")
 // bằng token số nguyên vẹn — cùng cách tránh khớp nhầm đã dùng ở findArticleInDrive (v4.15).
@@ -4955,6 +4985,14 @@ function nipBuildHscb(sku){
   var s=nipModScore(items); s.decl=dc; return s;
 }
 
+/* v5.4 — SKU có status Inactive trong 01_SKU_Master = mã sẽ ngưng (không cần ưu tiên). Một chỗ duy nhất để nhận biết + gắn nhãn. */
+function nipSkuOff(sku){
+  var st=String((((NIP_DATA||{}).skus||{})[sku]||{}).status||'').trim().toLowerCase();
+  return st==='inactive'||st==='ngưng'||st==='ngung'||st==='discontinued'||st==='ngừng';
+}
+function nipOffBadge(sku){
+  return nipSkuOff(sku)?' <span title="Status = Inactive trong 01_SKU_Master: mã sẽ ngưng, không cần ưu tiên" style="font-size:9px;padding:1px 6px;border-radius:8px;white-space:nowrap;background:#8a94a322;color:#9aa4b2;border:1px solid #8a94a355;font-weight:600">⏸ SẼ NGƯNG</span>':'';
+}
 function nipScoreAll(){
   if(NIP_SCORES) return NIP_SCORES;
   NIP_SCORES={};
@@ -4987,22 +5025,23 @@ function nipSub(which){
 function nipRenderDash(el){
   var S=nipScoreAll(); var sk=NIP_DATA.skus||{};
   var cnt={pass:0,warn:0,fail:0,nd:0};
-  Object.keys(S).forEach(function(s){ cnt[S[s].overall]=(cnt[S[s].overall]||0)+1; });
+  var nOff=0;
+  Object.keys(S).forEach(function(s){ if(nipSkuOff(s)){ nOff++; return; } cnt[S[s].overall]=(cnt[S[s].overall]||0)+1; });
   var nFiles=0,nSkuDoc=0; var docs=NIP_DATA.docs||{};
   Object.keys(docs).forEach(function(k){ if(k.indexOf('SKU-')===0){ nSkuDoc++; nFiles+=docs[k].length; } });
-  var totalSku=Object.keys(sk).length;
+  var totalSku=Object.keys(sk).length-nOff;   // v5.4 — % tính trên SKU còn bán, SKU sẽ ngưng tách riêng
   function pct(v){ return totalSku ? ' <span style="font-size:12px;font-weight:400;opacity:.7">('+Math.round(100*v/totalSku)+'%)</span>' : ''; }
   function kpi(c,t,v){ return '<div style="flex:1;min-width:110px;border:1px solid var(--border,#2a3f55);border-left:4px solid '+c+';border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)"><div style="font-size:22px;font-weight:800;color:'+c+'">'+v+'</div><div style="font-size:11px;opacity:.75">'+t+'</div></div>'; }
   // v4.22 — traffic-light tổng quan kèm % ngay khi mở Dashboard (bên cạnh số đếm đã có sẵn)
   var kpis='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
-    +kpi('#2F7898','Tổng SKU',totalSku)
+    +kpi('#2F7898','SKU đang bán',totalSku)+(nOff?kpi('#8a94a3','⏸ Sẽ ngưng (Inactive)',nOff):'')
     +kpi('#0E7544','✅ Đạt',(cnt.pass||0)+pct(cnt.pass||0))+kpi('#FFBC18','⚠️ Lưu ý',(cnt.warn||0)+pct(cnt.warn||0))
     +kpi('#C8102E','🔴 Rủi ro',(cnt.fail||0)+pct(cnt.fail||0))+kpi('#8a94a3','⬜ Chưa đủ tài liệu',(cnt.nd||0)+pct(cnt.nd||0))
     +kpi('#C9B037','📎 File tài liệu',nFiles+' <span style="font-size:11px;font-weight:400">('+nSkuDoc+' SKU)</span>')
     +'</div>';
   var tools='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'
     +'<input type="text" id="nipDashFilter" placeholder="🔎 Lọc SKU / tên..." oninput="nipDashTable()" style="flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px">'
-    +'<select id="nipDashSt" onchange="nipDashTable()" style="padding:8px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px"><option value="">Tất cả trạng thái</option><option value="fail">🔴 Rủi ro</option><option value="warn">⚠️ Lưu ý</option><option value="pass">✅ Đạt</option><option value="nd">⬜ Chưa đủ tài liệu</option></select>'
+    +'<select id="nipDashSt" onchange="nipDashTable()" style="padding:8px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px"><option value="">Tất cả trạng thái</option><option value="fail">🔴 Rủi ro</option><option value="warn">⚠️ Lưu ý</option><option value="pass">✅ Đạt</option><option value="nd">⬜ Chưa đủ tài liệu</option><option value="off">⏸ Sẽ ngưng (Inactive)</option></select>'
     +'<button onclick="nipRefreshDocsUI()" title="Quét lại folder Drive (sau khi vừa upload file mới)" style="font-size:11px;padding:7px 10px;border:1px solid var(--border,#2a3f55);border-radius:8px;background:transparent;color:inherit;cursor:pointer">📂 Quét lại folder</button>'
     +'<button onclick="nipReauth(sessionStorage.getItem(\'nip_pw\')).then(function(){nipSub(\'dash\')})" title="Tải lại toàn bộ dữ liệu từ Google Sheet" style="font-size:11px;padding:7px 10px;border:1px solid var(--border,#2a3f55);border-radius:8px;background:transparent;color:inherit;cursor:pointer">↻ Tải lại dữ liệu</button>'
     +'</div>';
@@ -5105,10 +5144,10 @@ function nipDashTable(){
     +'<th style="padding:7px 4px">Điểm</th>'
     +'<th style="padding:7px 4px;min-width:140px;text-align:left">Lưu ý</th></tr>';
   var rows='';
-  Object.keys(S).forEach(function(sku){
-    var d=sk[sku]||{}, m=S[sku]; var sm=summ[sku]||{};
+  Object.keys(S).sort(function(a,b){ return (nipSkuOff(a)?1:0)-(nipSkuOff(b)?1:0) || (a<b?-1:a>b?1:0); }).forEach(function(sku){
+    var d=sk[sku]||{}, m=S[sku]; var sm=summ[sku]||{}; var off=nipSkuOff(sku);
     if(f && nipNorm(sku+' '+d.name+' '+d.name_hscb).indexOf(f)<0) return;
-    if(fst && m.overall!==fst) return;
+    if(fst==='off'){ if(!off) return; } else if(fst && (off || m.overall!==fst)) return;
     var notesArr=(((NIP_DATA.notes||{})[sku])||[]);
     var noteTxt=notesArr.length ? nipEsc(notesArr[0].text).slice(0,90)+(notesArr[0].text.length>90?'…':'') : '';
     var claimHtml=nipClaimBadges(sm.claims);
@@ -5125,8 +5164,8 @@ function nipDashTable(){
       ? '<div style="cursor:pointer;font-size:11px" onclick="nipDetail(\''+sku+'\',\'safety\')" title="Bấm xem chi tiết kiểm nghiệm">'+nipStIcon(m.safety.st)+' <span style="opacity:.7">'+nipEsc((sm.test_latest.name||'').slice(0,16))+(sm.test_count>1?(' +'+(sm.test_count-1)):'')+'</span></div>'
       : '<span style="opacity:.5;cursor:pointer" onclick="nipDetail(\''+sku+'\',\'safety\')">⬜</span>';
 
-    rows+='<tr style="border-top:1px solid rgba(255,255,255,.08)">'
-      +'<td style="padding:7px 8px"><b>'+sku+'</b><div style="font-size:11px;opacity:.8">'+nipEsc(d.name||d.name_hscb||'—')+'</div></td>'
+    rows+='<tr style="border-top:1px solid rgba(255,255,255,.08)'+(off?';opacity:.55':'')+'">'
+      +'<td style="padding:7px 8px"><b>'+sku+'</b>'+nipOffBadge(sku)+'<div style="font-size:11px;opacity:.8">'+nipEsc(d.name||d.name_hscb||'—')+'</div></td>'
       +'<td style="text-align:center;padding:6px 4px">'+nipThumbBox(sku,sm.label_latest,'th')+'</td>'
       +'<td style="text-align:center;padding:6px 4px">'+hscbCell+'</td>'
       +'<td style="padding:6px 4px">'+nipVersionNote(sku)+'</td>'
@@ -5189,7 +5228,7 @@ function nipDetail(sku,mkey){
   if(mkey==='safety') extra=nipDetailSpec(mod);
   var docsHtml=nipDetailDocs(sku,mmeta.docTypes);
   box.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
-    +'<div style="font-weight:800;font-size:15px">'+sku+'</div><div style="font-size:12px;opacity:.8;flex:1">'+nipEsc(sk.name||'')+(sk.name_hscb?' · '+nipEsc(sk.name_hscb):'')+'</div>'
+    +'<div style="font-weight:800;font-size:15px">'+sku+nipOffBadge(sku)+'</div><div style="font-size:12px;opacity:.8;flex:1">'+nipEsc(sk.name||'')+(sk.name_hscb?' · '+nipEsc(sk.name_hscb):'')+'</div>'
     +'<button onclick="nipCloseModal()" style="font-size:16px;border:0;background:transparent;color:inherit;cursor:pointer;padding:4px 8px">✕</button></div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+tabs+'</div>'
     +'<div style="display:flex;gap:14px;flex-wrap:wrap">'
@@ -5358,7 +5397,7 @@ function nipDetailSpec(mod){
 /* ---------- SO SÁNH NIP (giữ chức năng cũ, bỏ qua _meta) ---------- */
 function nipRenderCompare(el){
   var sk=NIP_DATA.skus||{};
-  var opts=Object.keys(NIP_DATA.nip||{}).filter(function(s){return /^SKU-/.test(s);}).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+'</option>'; }).join('');
+  var opts=Object.keys(NIP_DATA.nip||{}).filter(function(s){return /^SKU-/.test(s);}).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+(nipSkuOff(s)?'  ⏸ (sẽ ngưng)':'')+'</option>'; }).join('');
   el.innerHTML='<div style="border-left:4px solid #0E7544;background:rgba(255,255,255,.03);padding:12px 14px;border-radius:8px"><div style="font-weight:700;margin-bottom:6px">🔬 So sánh NIP — Nhãn vs nguồn tham chiếu</div>'
     +'<div style="font-size:12px;opacity:.85;margin-bottom:10px">Chọn SKU để đối chiếu số liệu NIP trên <b>Nhãn</b> với <b>nguồn tham chiếu</b> (test report / HSCB). Dung sai theo 08_NIP_Rules.</div>'
     +'<select id="nipSkuPick" onchange="nipShowCompare(this.value)" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:13px"><option value="">— Chọn SKU —</option>'+opts+'</select>'
@@ -5380,7 +5419,7 @@ var NIP_ENTRY_EXTRACT=null;           // kết quả AI đề xuất (nếu có)
 
 function nipRenderEntry(el){
   var sk=NIP_DATA.skus||{};
-  var opts=Object.keys(sk).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+'</option>'; }).join('');
+  var opts=Object.keys(sk).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+(nipSkuOff(s)?'  ⏸ (sẽ ngưng)':'')+'</option>'; }).join('');
   NIP_ENTRY_FILE=null; NIP_ENTRY_EXTRACT=null;
   el.innerHTML='<div style="border-left:4px solid #C9B037;background:rgba(255,255,255,.03);padding:12px 14px;border-radius:8px">'
     +'<div style="font-weight:700;margin-bottom:6px">➕ Cập nhật tài liệu (upload → đúng folder Drive → ghi ngược Google Sheet)</div>'
@@ -6060,7 +6099,7 @@ function guide2RenderLegal(){
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   v5.3 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
+   v5.4 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
    Toàn bộ dữ liệu lấy từ Google Sheet qua GAS (DB là nguồn gốc). Cần GAS: DGM_Pipeline_GAS.gs + DGM_Timeline_GAS.gs.
    Ghi/sửa cần mật khẩu biên tập cấp 2 (hỏi 1 lần/phiên).
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -6097,7 +6136,7 @@ async function v5RenderTimeline(el){
     var s=j.summary||{};
     var rows=(j.items||[]).sort(function(a,b){return ({fail:0,warn:1,ok:2})[a.worst]-({fail:0,warn:1,ok:2})[b.worst];}).map(function(x){
       return '<tr onclick="V5_TL_SKU=\''+x.sku.id+'\';nipSub(\'timeline\')" style="cursor:pointer;border-top:1px solid rgba(255,255,255,.08)">'
-        +'<td style="padding:6px"><span style="color:'+V5_LV[x.worst]+'">●</span> <b>'+v5Esc(x.sku.id)+'</b></td><td style="padding:6px">'+v5Esc(x.sku.name)+'</td>'
+        +'<td style="padding:6px"><span style="color:'+V5_LV[x.worst]+'">●</span> <b>'+v5Esc(x.sku.id)+'</b></td><td style="padding:6px">'+v5Esc(x.sku.name)+nipOffBadge(x.sku.id)+'</td>'
         +'<td style="padding:6px;font-size:11px">'+x.alerts.map(function(a){return (a.level==='fail'?'🔴 ':'🟡 ')+v5Esc(a.msg);}).join('<br>')+'</td><td style="padding:6px;font-size:11px;opacity:.7">'+v5Esc(x.last)+'</td></tr>';
     }).join('');
     el.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
@@ -6116,7 +6155,7 @@ async function v5RenderTimeline(el){
       +(e.url?'<a href="'+v5Esc(e.url)+'" target="_blank" style="font-size:11px">mở file</a> ':'')
       +(e.source==='23_Timeline_Events'&&e.id?'<a href="#" onclick="v5TlDel(\''+e.id+'\');return false" style="font-size:10px;color:#e06">xoá</a>':'')+'</div></div>';
   }).join('')||'<div style="opacity:.6;padding:10px">Chưa có sự kiện.</div>';
-  el.innerHTML=v5Btn('← Tất cả SKU','V5_TL_SKU=\'\';nipSub(\'timeline\')')+'<div style="font-weight:700;font-size:15px;margin:10px 0 4px">'+v5Esc(j.sku.id)+' · '+v5Esc(j.sku.name)+'</div>'
+  el.innerHTML=v5Btn('← Tất cả SKU','V5_TL_SKU=\'\';nipSub(\'timeline\')')+'<div style="font-weight:700;font-size:15px;margin:10px 0 4px">'+v5Esc(j.sku.id)+' · '+v5Esc(j.sku.name)+nipOffBadge(j.sku.id)+'</div>'
     +(j.alerts||[]).map(function(a){return v5Card(V5_LV[a.level],v5Esc(a.msg));}).join('')
     +'<div style="border:1px dashed var(--border,#2a3f55);border-radius:8px;padding:8px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
     +'<input type="date" id="tlDate" style="padding:5px;border-radius:5px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit">'
