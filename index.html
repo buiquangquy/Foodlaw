@@ -432,74 +432,6 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
   .results-grid{grid-template-columns:1fr}
 }
 
-/* ═══ v5.3 — GIAO DIỆN ĐIỆN THOẠI (≤768px) ═══ */
-.mob-only{display:none}
-.mode-strip{display:contents}
-#mobBackdrop{display:none}
-@media(max-width:768px){
-  html,body{max-width:100vw;overflow-x:hidden}
-  .app{grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw}
-  .main-layout,.main-content,.search-area,header{min-width:0;max-width:100vw}
-  header > *{min-width:0}
-  .mob-only{display:flex}
-  /* Header 2 dòng: dòng 1 = ☰ + logo + ngôn ngữ + nút; dòng 2 = các chế độ (vuốt ngang) */
-  header{height:auto;flex-wrap:wrap;padding:8px 10px;gap:6px 8px}
-  .logo-mark svg{width:46px;height:28px}
-  .logo-text .brand{font-size:13px;line-height:1.15}
-  .logo-text .sub{display:none}
-  header > div[style*="margin-left:16px"]{margin-left:auto !important}
-  .header-center{display:none}
-  .header-actions{display:contents}
-  .header-actions .btn-icon{width:38px;height:38px;order:2}
-  .mode-strip{order:10;flex:0 0 100%;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .mode-strip::-webkit-scrollbar{display:none}
-  .mode-badge{padding:8px 12px;font-size:12px;flex:0 0 auto}
-  /* Layout 1 cột */
-  .main-layout{display:block;min-height:0}
-  .main-content{overflow:visible}
-  /* Hai cột bên → ngăn kéo trượt */
-  .sidebar-left,.sidebar-right{display:flex !important;flex-direction:column;position:fixed;top:0;bottom:0;width:86vw;max-width:340px;z-index:300;overflow-y:auto;transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.6);padding-bottom:env(safe-area-inset-bottom)}
-  .sidebar-left{left:0;transform:translateX(-105%)}
-  .sidebar-right{right:0;transform:translateX(105%);display:block !important}
-  body.mob-left .sidebar-left{transform:none}
-  body.mob-right .sidebar-right{transform:none}
-  body.mob-left #mobBackdrop,body.mob-right #mobBackdrop{display:block;position:fixed;inset:0;background:rgba(5,12,22,.6);z-index:290}
-  .mob-drawer-close{display:flex;justify-content:flex-end;padding:8px 10px 0}
-  .mob-drawer-close button{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:18px}
-  .folder-item{padding:12px 10px}
-  /* Tìm kiếm */
-  .search-area{padding:12px 12px 0}
-  .search-mode-tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
-  .tab{padding:8px 2px;font-size:11px;line-height:1.25;white-space:normal;text-align:center}
-  .search-input{font-size:16px;padding:13px 46px 13px 12px}
-  .search-hint{font-size:11px}
-  /* Mọi lưới 2–4 cột → 1–2 cột (kể cả style gắn trực tiếp trong HTML sinh ra) */
-  .results-grid,[style*="grid-template-columns:1fr 1fr"]:not(#analysisModesGrid),[style*="grid-template-columns:120px 1fr"]{grid-template-columns:1fr !important}
-  [style*="grid-template-columns:1fr 1fr 1fr"],[style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr !important}
-  .sku-grid{grid-template-columns:1fr 1fr !important}
-  .intent-choices{grid-template-columns:1fr}
-  /* Bảng rộng → cuộn ngang trong khung */
-  .main-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .nip-subtab{padding:9px 12px;white-space:nowrap}
-  [style*="display:flex"][style*="flex-wrap"]{min-width:0}
-  /* Hộp thoại */
-  .ob-modal,.popup,.settings-panel,.settings-modal{width:96vw !important;max-width:96vw !important;max-height:92vh !important;overflow-y:auto}
-  .setting-row{grid-template-columns:34px 1fr}
-  .setting-input,input,select,textarea{font-size:16px}
-  /* Nút dễ bấm */
-  button,.btn,.tab{min-height:36px}
-  body{padding-bottom:env(safe-area-inset-bottom)}
-}
-@media(max-width:480px){
-  .logo-text{display:none}
-  header > div[style*="margin-left:16px"] button{padding:3px 8px !important}
-  .header-actions .btn-icon{width:36px;height:36px}
-}
-@media(max-width:380px){
-  .logo-text .brand{font-size:12px}
-  .sku-grid{grid-template-columns:1fr !important}
-}
-
 /* Animations */
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .fade-in{animation:fadeIn .3s ease forwards}
@@ -571,12 +503,10 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 </style>
 </head>
 <body>
-<div id="mobBackdrop" onclick="mobClose()"></div>
 <div class="app">
 
 <!-- ── HEADER ── -->
 <header>
-  <button class="btn-icon mob-only" onclick="mobOpen('left')" title="Thư mục & lịch sử" style="order:0">☰</button>
   <div class="logo" onclick="goHome()" style="cursor:pointer" title="Về trang chủ / Home">
     <div class="logo-mark" style="background:transparent;padding:0;overflow:visible;width:auto;height:auto">
   <svg width="72" height="44" viewBox="0 0 72 44" style="display:block">
@@ -610,13 +540,11 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <div class="header-center"></div>
   <div class="header-actions">
-    <div class="mode-strip">
     <span id="modeKeyword" class="mode-badge active" onclick="setMode('keyword')">🔍 Tra cứu</span>
     <span id="modeSKU" class="mode-badge inactive" onclick="setMode('sku')">📋 Checklist SKU</span>
     <span id="modeEngine" class="mode-badge active" onclick="toggleEngine()" title="Chuyển AI ↔ Database-only. DB-only chạy không cần Gemini.">⚡ AI</span>
     <span id="modeFastness" class="mode-badge inactive" onclick="toggleFastMode()" title="Chính xác: AI hỏi lại nếu câu hỏi mơ hồ, có thể gợi ý 2-4 hướng hiểu để chọn đúng ý trước khi tra — CHẬM hơn 1 bước nhưng ĐÚNG trọng tâm hơn. Nhanh: bỏ qua bước này, tra ngay.">🎯 Chính xác</span>
     <span id="modeDoubleCheck" class="mode-badge inactive" onclick="toggleDoubleCheck()" title="Sau khi tra xong, hỏi thêm 1 lượt AI theo KIẾN THỨC CHUNG (không đọc Drive DB), rồi đối chiếu 2 câu trả lời — báo cho bạn biết nếu database có thể thiếu/lệch so với kiến thức chung. Tốn thêm 1 lượt gọi Gemini mỗi lần tra — chỉ chạy ở chế độ AI (không chạy ở DB-only).">🔍 Đối chiếu AI</span>
-    </div>
     <button class="btn-icon" title="Bookmark" onclick="toggleBookmarks()">🔖</button>
     <button class="btn-icon" title="Export" onclick="exportReport()">⬇️</button>
     <button class="btn-icon" title="Cài đặt" onclick="openSettings()">⚙️</button>
@@ -628,7 +556,6 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <!-- SIDEBAR LEFT -->
   <aside class="sidebar-left scrollbar-style">
-    <div class="mob-drawer-close mob-only"><button onclick="mobClose()" aria-label="Đóng">✕</button></div>
     <div class="sidebar-section">
       <div class="sidebar-title">Database Folders</div>
       <div id="folderList">
@@ -749,7 +676,7 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
         <div id="nipContent" style="display:none">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
             <div style="font-weight:700;font-size:15px">🔐 NIP Compliance Checker</div>
-            <span style="font-size:11px;opacity:.6">· v5.4 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
+            <span style="font-size:11px;opacity:.6">· v5.1 (2026-12) · Cập nhật luật 1 luồng · Tác động · Timeline · Tìm đủ Điều</span>
             <button onclick="nipLock()" style="margin-left:auto;font-size:11px;padding:5px 10px;border:1px solid var(--border,#2a3f55);border-radius:6px;background:transparent;color:inherit;cursor:pointer">🔒 Khoá lại</button>
           </div>
           <div class="nip-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
@@ -876,7 +803,6 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
   <!-- SIDEBAR RIGHT -->
   <aside class="sidebar-right scrollbar-style">
-    <div class="mob-drawer-close mob-only"><button onclick="mobClose()" aria-label="Đóng">✕</button></div>
     <div class="sidebar-section">
       <div class="sidebar-title">Bookmarks</div>
       <div id="bookmarkList">
@@ -886,8 +812,19 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
 
     <div class="sidebar-section">
       <div class="sidebar-title">Cảnh báo / Updates</div>
-      <div id="homeUpdates" style="font-size:12px;color:var(--text2);line-height:1.5">
-        <div style="font-size:11px;color:var(--text3);text-align:center;padding:12px">Đang tải cập nhật từ sổ văn bản…</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5">
+        <div style="padding:8px 0;border-bottom:1px solid var(--border2)">
+          <div style="font-size:10px;color:var(--red);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">⚠️ DEADLINE</div>
+          <div>HSCB gia hạn trước <strong>27/01/2027</strong></div>
+        </div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border2)">
+          <div style="font-size:10px;color:var(--amber);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">📋 HIỆU LỰC</div>
+          <div>NIP bắt buộc 100% SKU từ <strong>01/01/2026</strong></div>
+        </div>
+        <div style="padding:8px 0">
+          <div style="font-size:10px;color:var(--blue);font-family:'IBM Plex Mono',monospace;margin-bottom:3px">🔄 TẠM NGƯNG</div>
+          <div>NĐ 46/2026 + NQ 66.13 đang tạm ngưng (NQ 15/2026)</div>
+        </div>
       </div>
     </div>
 
@@ -989,10 +926,10 @@ header{height:72px;background:rgba(13,27,42,0.95);border-bottom:1px solid var(--
       <div class="setting-group">
         <div class="setting-label">Gemini API Key <span style="font-weight:400;opacity:.6">(có thể thêm nhiều key dự phòng)</span></div>
         <textarea id="apiKeyInput" class="setting-input" rows="2" placeholder="AIza... (mỗi key 1 dòng, hoặc cách nhau bằng dấu phẩy)" style="resize:vertical;font-family:inherit"></textarea>
-        <div class="setting-desc">Lấy tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> · Miễn phí theo hạn mức của Google · Nhập ≥2 key (mỗi key 1 dòng) → hệ thống tự chuyển sang key khác khi 1 key hết quota, không cần tự thử lại thủ công.</div>
+        <div class="setting-desc">Lấy tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--gold)">Google AI Studio</a> · Miễn phí với Gemini 2.5 Flash · Nhập ≥2 key (mỗi key 1 dòng) → hệ thống tự chuyển sang key khác khi 1 key hết quota, không cần tự thử lại thủ công.</div>
       </div>
 
-      <div class="setting-group" style="display:none">
+      <div class="setting-group">
         <div class="setting-label">Google Drive Folder IDs (A–F)</div>
         <div class="setting-desc" style="margin-bottom:10px">Mở folder trong Drive → copy ID từ URL: drive.google.com/drive/folders/<strong style="color:var(--gold)">FOLDER_ID</strong></div>
         <div class="setting-row">
@@ -1112,27 +1049,15 @@ const DRIVE_FOLDER_IDS = {
   Other: '1dmwUW1LJtYlcfK3lhKYzDxPUCpVu9AQp'
 };
 
-// v5.1 — Cấu trúc Drive thật hiện chỉ có 4 nhóm (A. Nen tang 2026 · B. Chi tieu an toan · C. Tham chieu · D. Khac).
-// Bảng này CHỈ là chữ tạm khi chưa tải được Drive index; tên/khoá thật luôn lấy từ driveIndex.folders.
 const FOLDER_META = {
-  A: { name_vi: 'Nền tảng 2026',            name_en: 'Foundation 2026' },
-  B: { name_vi: 'Chỉ tiêu an toàn',         name_en: 'Safety criteria' },
-  C: { name_vi: 'Tham chiếu',               name_en: 'References' },
-  D: { name_vi: 'Khác',                     name_en: 'Other' }
+  A: { name_vi: 'Luật nền tảng',           name_en: 'Foundation Laws' },
+  B: { name_vi: 'Nghị định chính',          name_en: 'Decrees' },
+  C: { name_vi: 'Nghị quyết',               name_en: 'Resolutions' },
+  D: { name_vi: 'Ghi nhãn hàng hóa',        name_en: 'Labelling' },
+  E: { name_vi: 'Kiểm nghiệm / QCVN',       name_en: 'Testing / QCVN' },
+  F: { name_vi: 'Claim / QC nhãn',          name_en: 'Claims & Ads' },
+  Other: { name_vi: 'Văn bản mới',          name_en: 'New / Updates' }
 };
-// v5.1 — chỉ giữ các nhóm CÓ THẬT trong Drive index; khoá lạ (vd E, F cũ do AI/regex đoán) → bỏ; rỗng → tìm toàn bộ.
-function _validFolders_(folders) {
-  if (!folders || !folders.length || folders.includes('all')) return ['all'];
-  const real = (driveIndex && driveIndex.folders) ? Object.keys(driveIndex.folders) : null;
-  if (!real) return ['all'];
-  const ok = folders.filter(k => real.indexOf(k) >= 0);
-  return ok.length ? ok : ['all'];
-}
-function _folderPromptList_() {
-  const fo = (driveIndex && driveIndex.folders) ? driveIndex.folders : null;
-  if (!fo) return '"all"';
-  return Object.keys(fo).map(k => k + '=' + (fo[k].name_vi || k)).join(', ');
-}
 
 // Load from localStorage
 function loadState() {
@@ -1789,54 +1714,13 @@ async function callGemini(prompt, systemPrompt='', imageData=null, preferModel='
 // viện chuẩn không nói chuyện với nhau — 1 văn bản hết hiệu lực trong sổ vẫn có thể bị AI trích dẫn ở
 // tab tra cứu mà không cảnh báo gì (xem review_tra_cuu.md mục B3).
 let legalStatusList = null; // [{so, status, stale}] hoặc null nếu chưa tải/tải lỗi
-/* ---------- v5.4 — Cột phải trang chủ: cập nhật tự động từ sổ văn bản (20_Legal_Register) ---------- */
-function _huDate(d){ d=String(d||'').trim(); if(!d) return null; var m=d.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return {y:+m[1],key:m[1]+m[2]+m[3],txt:m[3]+'/'+m[2]+'/'+m[1]}; var m2=d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m2){ var dd=('0'+m2[1]).slice(-2),mm=('0'+m2[2]).slice(-2); return {y:+m2[3],key:m2[3]+mm+dd,txt:dd+'/'+mm+'/'+m2[3]}; } return null; }
-function _huRow(x){
-  var bh=_huDate(x.bh), hl=_huDate(x.hl);
-  var V='<span style="opacity:.55;font-style:italic">Vacant</span>';
-  var st=legalIsStale(x)?'<span style="color:var(--red)">● '+_esc(x.label||x.status)+'</span>':(legalIsWarn(x)?'<span style="color:var(--amber)">● '+_esc(x.label||x.status)+'</span>':'');
-  return '<div style="padding:7px 0;border-bottom:1px solid var(--border2);cursor:pointer" onclick="quickSearch(\''+String(x.so||'').replace(/\\/g,'').replace(/'/g,'')+'\')" title="Bấm để tra văn bản này">'
-    +'<div style="font-weight:600;color:var(--text)">'+_esc(x.so||x.id)+(x.loai?' <span style="font-weight:400;font-size:10px;opacity:.65">· '+_esc(x.loai)+'</span>':'')+'</div>'
-    +(x.ten?'<div style="font-size:11px;opacity:.85">'+_esc(String(x.ten).slice(0,110))+'</div>':'')
-    +'<div style="font-size:10px;font-family:\'IBM Plex Mono\',monospace;opacity:.8;margin-top:2px">Ban hành: '+(bh?bh.txt:V)+' · Hiệu lực: '+(hl?hl.txt:V)+'</div>'
-    +(st?'<div style="font-size:10px;margin-top:1px">'+st+'</div>':'')
-    +'</div>';
-}
-function _esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function renderHomeUpdates(){
-  var box=document.getElementById('homeUpdates'); if(!box) return;
-  var list=(typeof legalStatusList!=='undefined' && Array.isArray(legalStatusList))?legalStatusList:null;
-  if(!list){ box.innerHTML='<div style="font-size:11px;color:var(--text3);text-align:center;padding:12px">Chưa tải được sổ văn bản (kiểm tra Web App URL trong ⚙️).</div>'; return; }
-  var yr=new Date().getFullYear();
-  var T=function(txt,color){ return '<div style="font-size:10px;color:'+color+';font-family:\'IBM Plex Mono\',monospace;margin:8px 0 2px">'+txt+'</div>'; };
-  // 1) Cảnh báo theo TRẠNG THÁI trong sổ (tạm ngưng / hết hiệu lực / thay thế / sửa đổi…)
-  var alerts=list.filter(function(x){ return legalIsStale(x)||legalIsWarn(x); }).slice(0,6);
-  // 2) Văn bản có ngày ban hành hoặc hiệu lực trong năm hiện tại
-  var seen={}; alerts.forEach(function(x){ seen[x.id]=1; });   // mỗi văn bản chỉ hiện 1 lần trong cột
-  var thisYear=list.filter(function(x){ var b=_huDate(x.bh),h=_huDate(x.hl); return !seen[x.id]&&((b&&b.y===yr)||(h&&h.y===yr)); })
-    .sort(function(a,b){ var ka=(_huDate(a.hl)||_huDate(a.bh)).key, kb=(_huDate(b.hl)||_huDate(b.bh)).key; return kb<ka?-1:kb>ka?1:0; }).slice(0,8);
-  // 3) Mới ban hành nhất (không phụ thuộc năm) — chỉ xếp hạng văn bản CÓ ngày ban hành
-  thisYear.forEach(function(x){ seen[x.id]=1; });
-  var latest=list.filter(function(x){ return !seen[x.id]&&_huDate(x.bh); })
-    .sort(function(a,b){ var ka=_huDate(a.bh).key, kb=_huDate(b.bh).key; return kb<ka?-1:kb>ka?1:0; }).slice(0,5);
-  var noDate=list.filter(function(x){ return !_huDate(x.bh) && !_huDate(x.hl); }).length;
-  var h='';
-  if(alerts.length) h+=T('⚠️ CẦN LƯU Ý (theo trạng thái trong sổ)','var(--red)')+alerts.map(_huRow).join('');
-  h+=T('📅 QUAN TRỌNG NĂM '+yr,'var(--amber)')+(thisYear.length?thisYear.map(_huRow).join(''):'<div style="font-size:11px;color:var(--text3);padding:6px 0">Chưa có văn bản nào ghi ngày trong năm '+yr+'.</div>');
-  if(latest.length) h+=T('🆕 BAN HÀNH GẦN ĐÂY (ngoài các mục trên)','var(--blue)')+latest.map(_huRow).join('');
-  h+='<div style="font-size:10px;color:var(--text3);margin-top:8px">Nguồn: 20_Legal_Register · '+list.length+' văn bản'+(noDate?(' · '+noDate+' chưa có ngày (Vacant — tự tra thêm)'):'')+'. Ô trống = Vacant.</div>';
-  box.innerHTML=h;
-}
-
 async function loadLegalStatus() {
-  if (!state.gasWebAppUrl) { try { renderHomeUpdates(); } catch (e0) {} return; }
-  if (legalStatusList) { try { renderHomeUpdates(); } catch (e0) {} return; }
+  if (!state.gasWebAppUrl || legalStatusList) return;
   try {
     const res = await fetch(state.gasWebAppUrl + '?action=legalstatus');
     const j = await res.json();
     if (j && j.ok && Array.isArray(j.items)) legalStatusList = j.items;
   } catch (e) { console.warn('[DGM legalstatus] lỗi: ' + e.message); }
-  try { renderHomeUpdates(); } catch (e2) {}
 }
 // So khớp doc_id (định dạng AI ghi, vd "NĐ 37/2026/NĐ-CP") với so_hiệu trong sổ (vd "37/2026/NĐ-CP")
 // bằng token số nguyên vẹn — cùng cách tránh khớp nhầm đã dùng ở findArticleInDrive (v4.15).
@@ -1880,14 +1764,10 @@ function mapSemToFiles(results) {
   if (!results || !driveIndex || !driveIndex.files) return [];
   const byId = {};
   driveIndex.files.forEach(f => { byId[f.id] = f; });
-  const out = [], seen = {}, nameKey = {};
+  const out = [], seen = {};
   results.forEach(r => {
     const f = byId[r.id];
     if (!f) return;
-    // v5.1 — Drive có nhiều bản cùng tên (vd 2 bản 15_2018_ND-CP): gộp theo tên file (bỏ đuôi) để không hiện/đọc lặp 5 lần
-    const nk = String(f.name || '').replace(/\.[^.]+$/, '').toLowerCase();
-    if (nameKey[nk] && nameKey[nk] !== r.id) { const first = nameKey[nk]; if (r.label && seen[first] && seen[first]._semLabels.indexOf(r.label) < 0) seen[first]._semLabels.push(r.label); return; }
-    nameKey[nk] = nameKey[nk] || r.id;
     if (seen[r.id]) {                                   // v5.0 — cùng file: gom thêm Điều, không nhân đôi file
       const o = seen[r.id];
       if (r.label && o._semLabels.indexOf(r.label) < 0) o._semLabels.push(r.label);
@@ -1999,9 +1879,14 @@ function localTokenize(raw) {
   return { keywords, numbers, norm };
 }
 function detectFoldersLocal(rawNorm) {
-  // v5.1 — bản cũ đoán nhóm A–F theo cấu trúc Drive đã bỏ (D=nhãn, E=kiểm nghiệm, F=claim...) → lọc nhầm/rỗng.
-  // Cấu trúc hiện tại chia theo nguồn chứ không theo chủ đề, nên luôn tìm toàn bộ; xếp hạng do semantic search lo.
-  return ['all'];
+  const t = rawNorm, f = new Set();
+  if (/nhan|ghi nhan|nip|nhan phu|thanh phan|ingredient|label/.test(t)) f.add('D');
+  if (/kiem nghiem|chi tieu|xet nghiem|test|qcvn|tcvn|gioi han|dung sai|histamine|kim loai|vi sinh|microbio/.test(t)) f.add('E');
+  if (/claim|logo|quang cao|organic|halal|gluten|chung nhan/.test(t)) f.add('F');
+  if (/cong bo|nghi dinh|ho so|tu cong bo|dang ky ban cong bo/.test(t)) f.add('B');
+  if (/luat|attp|an toan thuc pham/.test(t)) f.add('A');
+  if (/nghi quyet/.test(t)) f.add('C');
+  return f.size ? [...f] : ['all'];
 }
 // Build a local "intent" object so the AI path can skip the extra Gemini call
 function buildLocalIntent(raw) {
@@ -2026,7 +1911,6 @@ function makeExcerpt(summary, terms) {
 }
 // Score every file diacritic-insensitively; works even when extract_ok = false
 function localRankFiles(raw, folders) {
-  folders = _validFolders_(folders);
   const { keywords, numbers } = localTokenize(raw);
   const terms = keywords;
   const wantFolders = (folders && folders.length && !folders.includes('all')) ? folders : null;
@@ -2062,7 +1946,6 @@ function localRankFiles(raw, folders) {
 // Khi không khớp từ khoá → trả về các file trong nhóm liên quan để duyệt thủ công
 function browseFolders(folders) {
   if (!driveIndex || !driveIndex.files) return [];
-  folders = _validFolders_(folders);
   const want = (folders && folders.length && !folders.includes('all')) ? folders : null;
   let pool = want ? driveIndex.files.filter(f => want.includes(f.folder)) : driveIndex.files;
   if (!pool.length) pool = driveIndex.files;
@@ -2274,14 +2157,15 @@ Hãy:
    (không lặp lại ý nhau) — vd 1 hướng về nội dung ghi nhãn, 1 hướng về mức xử phạt nếu sai, 1 hướng về
    thủ tục cần làm... tuỳ câu hỏi cụ thể.
 4. Mỗi phần tử: "label" là tên ngắn gọn (dưới 12 từ) để người dùng chọn nhanh, "intent_vi"/"intent_en"
-   là câu hỏi pháp lý đầy đủ đã tái diễn đạt rõ ràng, "folders" (chỉ chọn trong các nhóm thật: ${_folderPromptList_()}; nếu không chắc thì để ["all"]), "related_docs", "keywords".
+   là câu hỏi pháp lý đầy đủ đã tái diễn đạt rõ ràng, "folders" (A=Luật nền tảng, B=Nghị định/xử phạt,
+   C=Nghị quyết, D=Ghi nhãn, E=Kiểm nghiệm/test, F=Claim/Quảng cáo), "related_docs", "keywords".
 
 Trả về JSON:
 {
   "interpretations": [
     { "label": "Tên ngắn cho lựa chọn này",
       "intent_vi": "Câu hỏi tiếng Việt rõ ràng", "intent_en": "Clear English question",
-      "folders": ["all"], "related_docs": ["NĐ 37/2026","TT 30/2026"], "keywords": ["nhãn phụ","cá ngừ","nhập khẩu"] }
+      "folders": ["D","E"], "related_docs": ["NĐ 37/2026","TT 30/2026"], "keywords": ["nhãn phụ","cá ngừ","nhập khẩu"] }
   ]
 }`;
 
@@ -2390,7 +2274,7 @@ async function confirmIntent() {
       const semQuery = [intent.intent_vi, intent.intent_en, state.currentQuery].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 3).join('||');
       // v4.24 — A2: câu hỏi trải nhiều lĩnh vực (≥2 folder phát hiện được) cần nhiều văn bản đại diện
       // hơn để không bỏ sót góc độ nào — nới k từ 5 lên 9 trong trường hợp này.
-      const semK = _validFolders_(intent.folders).filter(x => x !== 'all').length >= 2 ? 18 : 12;   // v5.0 — k tính theo MẢNH (≤3 mảnh/văn bản)
+      const semK = (intent.folders || []).filter(x => x !== 'all').length >= 2 ? 18 : 12;   // v5.0 — k tính theo MẢNH (≤3 mảnh/văn bản)
       const sem = await semanticSearchGAS(semQuery, semK);
       const semFiles = sem ? mapSemToFiles(sem) : [];
       // v4.24 — B2: nhớ lại đã dùng semantic hay rơi về keyword, để banner kết quả hiển thị đúng mức độ
@@ -2643,7 +2527,6 @@ function updateFolderCounts() {
 // Search the Drive index for files matching keywords
 function searchDriveIndex(keywords, folders) {
   if (!driveIndex || !driveIndex.files) return [];
-  folders = _validFolders_(folders);
   const terms = keywords.map(k => k.toLowerCase());
   let files = driveIndex.files;
 
@@ -2841,7 +2724,13 @@ function buildFolderContext(folders) {
 
   // 3. Chưa TỪNG kết nối Drive thành công lần nào (vd lần đầu mở app mà không có mạng) → dùng danh sách
   // viết cứng làm phao cứu sinh cuối cùng. CÓ THỂ LỖI THỜI — chỉ nên tới đây khi nhánh 1 và 2 đều không có.
-  return '⚠️ Chưa kết nối được Drive DB (chưa có danh sách văn bản). Không có dữ liệu để đối chiếu — hãy kết nối lại rồi tra cứu.';
+  return `⚠️ Chưa từng kết nối Drive DB thành công — danh sách dưới đây viết cứng trong code, có thể đã lỗi thời:
+Folder A (Luật nền tảng): Luật ATTP 55/2010/QH12, VB HN 61/VBHN-VPQH 2025
+Folder B (Nghị định): NĐ 15/2018, NĐ 46/2026 (tạm ngưng), NĐ 115/2018, NĐ 124/2021, NĐ 09/2016, NĐ 37/2026 (ghi nhãn), NĐ 43/2017 (hết HLực), NĐ 111/2021 (hết HLực)
+Folder C (Nghị quyết): NQ 66.13/2026 (tạm ngưng), NQ 15/2026 (tạm ngưng NĐ 46)
+Folder D (Ghi nhãn): NĐ 37/2026, TT 29/2023/TT-BYT (NIP bắt buộc 01/01/2026), TT 18/2022 (organic VN)
+Folder E (Kiểm nghiệm): QCVN 8-1:2011, QCVN 8-2:2011, QCVN 8-3:2012, TT 24/2019 (phụ gia), TCVN 6388:2006 (cá ngừ), TCVN 6391:2008 (cá hộp), TCVN 5305:2008 (cà chua), TCVN 12040:2017 (pasta), TCVN 7397:2014 (tương ớt), QĐ 46/2007
+Folder F (Claim/QC): CAC/GL 23-1997, CXS 118-1979 (gluten-free), CAC/GL 32-1999 (organic), CAC/GL 24-1997 (halal), NĐ 15/2018 Đ27-29, NĐ 181/2013`;
 }
 
 // ══════════════════════════════════════════════════════════
@@ -4485,20 +4374,9 @@ function replayBookmark(i) {
 }
 
 function toggleBookmarks() {
-  if (window.matchMedia('(max-width:768px)').matches) { mobOpen(document.body.classList.contains('mob-right') ? '' : 'right'); return; }
   const sidebar = document.querySelector('.sidebar-right');
   sidebar.scrollIntoView ? sidebar.scrollIntoView({behavior:'smooth'}) : null;
 }
-// v5.3 — ngăn kéo trên điện thoại
-function mobOpen(side) {
-  document.body.classList.remove('mob-left', 'mob-right');
-  if (side === 'left' || side === 'right') document.body.classList.add('mob-' + side);
-}
-function mobClose() { document.body.classList.remove('mob-left', 'mob-right'); }
-document.addEventListener('click', function (e) {
-  if (e.target.closest && e.target.closest('.sidebar-left .folder-item, #historyList > *, .sidebar-right .bookmark-item')) setTimeout(mobClose, 50);
-});
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') mobClose(); });
 
 function exportReport() {
   if (!window._currentResult) { alert('Chưa có kết quả để xuất'); return; }
@@ -4985,14 +4863,6 @@ function nipBuildHscb(sku){
   var s=nipModScore(items); s.decl=dc; return s;
 }
 
-/* v5.4 — SKU có status Inactive trong 01_SKU_Master = mã sẽ ngưng (không cần ưu tiên). Một chỗ duy nhất để nhận biết + gắn nhãn. */
-function nipSkuOff(sku){
-  var st=String((((NIP_DATA||{}).skus||{})[sku]||{}).status||'').trim().toLowerCase();
-  return st==='inactive'||st==='ngưng'||st==='ngung'||st==='discontinued'||st==='ngừng';
-}
-function nipOffBadge(sku){
-  return nipSkuOff(sku)?' <span title="Status = Inactive trong 01_SKU_Master: mã sẽ ngưng, không cần ưu tiên" style="font-size:9px;padding:1px 6px;border-radius:8px;white-space:nowrap;background:#8a94a322;color:#9aa4b2;border:1px solid #8a94a355;font-weight:600">⏸ SẼ NGƯNG</span>':'';
-}
 function nipScoreAll(){
   if(NIP_SCORES) return NIP_SCORES;
   NIP_SCORES={};
@@ -5025,23 +4895,22 @@ function nipSub(which){
 function nipRenderDash(el){
   var S=nipScoreAll(); var sk=NIP_DATA.skus||{};
   var cnt={pass:0,warn:0,fail:0,nd:0};
-  var nOff=0;
-  Object.keys(S).forEach(function(s){ if(nipSkuOff(s)){ nOff++; return; } cnt[S[s].overall]=(cnt[S[s].overall]||0)+1; });
+  Object.keys(S).forEach(function(s){ cnt[S[s].overall]=(cnt[S[s].overall]||0)+1; });
   var nFiles=0,nSkuDoc=0; var docs=NIP_DATA.docs||{};
   Object.keys(docs).forEach(function(k){ if(k.indexOf('SKU-')===0){ nSkuDoc++; nFiles+=docs[k].length; } });
-  var totalSku=Object.keys(sk).length-nOff;   // v5.4 — % tính trên SKU còn bán, SKU sẽ ngưng tách riêng
+  var totalSku=Object.keys(sk).length;
   function pct(v){ return totalSku ? ' <span style="font-size:12px;font-weight:400;opacity:.7">('+Math.round(100*v/totalSku)+'%)</span>' : ''; }
   function kpi(c,t,v){ return '<div style="flex:1;min-width:110px;border:1px solid var(--border,#2a3f55);border-left:4px solid '+c+';border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)"><div style="font-size:22px;font-weight:800;color:'+c+'">'+v+'</div><div style="font-size:11px;opacity:.75">'+t+'</div></div>'; }
   // v4.22 — traffic-light tổng quan kèm % ngay khi mở Dashboard (bên cạnh số đếm đã có sẵn)
   var kpis='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
-    +kpi('#2F7898','SKU đang bán',totalSku)+(nOff?kpi('#8a94a3','⏸ Sẽ ngưng (Inactive)',nOff):'')
+    +kpi('#2F7898','Tổng SKU',totalSku)
     +kpi('#0E7544','✅ Đạt',(cnt.pass||0)+pct(cnt.pass||0))+kpi('#FFBC18','⚠️ Lưu ý',(cnt.warn||0)+pct(cnt.warn||0))
     +kpi('#C8102E','🔴 Rủi ro',(cnt.fail||0)+pct(cnt.fail||0))+kpi('#8a94a3','⬜ Chưa đủ tài liệu',(cnt.nd||0)+pct(cnt.nd||0))
     +kpi('#C9B037','📎 File tài liệu',nFiles+' <span style="font-size:11px;font-weight:400">('+nSkuDoc+' SKU)</span>')
     +'</div>';
   var tools='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'
     +'<input type="text" id="nipDashFilter" placeholder="🔎 Lọc SKU / tên..." oninput="nipDashTable()" style="flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px">'
-    +'<select id="nipDashSt" onchange="nipDashTable()" style="padding:8px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px"><option value="">Tất cả trạng thái</option><option value="fail">🔴 Rủi ro</option><option value="warn">⚠️ Lưu ý</option><option value="pass">✅ Đạt</option><option value="nd">⬜ Chưa đủ tài liệu</option><option value="off">⏸ Sẽ ngưng (Inactive)</option></select>'
+    +'<select id="nipDashSt" onchange="nipDashTable()" style="padding:8px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:12px"><option value="">Tất cả trạng thái</option><option value="fail">🔴 Rủi ro</option><option value="warn">⚠️ Lưu ý</option><option value="pass">✅ Đạt</option><option value="nd">⬜ Chưa đủ tài liệu</option></select>'
     +'<button onclick="nipRefreshDocsUI()" title="Quét lại folder Drive (sau khi vừa upload file mới)" style="font-size:11px;padding:7px 10px;border:1px solid var(--border,#2a3f55);border-radius:8px;background:transparent;color:inherit;cursor:pointer">📂 Quét lại folder</button>'
     +'<button onclick="nipReauth(sessionStorage.getItem(\'nip_pw\')).then(function(){nipSub(\'dash\')})" title="Tải lại toàn bộ dữ liệu từ Google Sheet" style="font-size:11px;padding:7px 10px;border:1px solid var(--border,#2a3f55);border-radius:8px;background:transparent;color:inherit;cursor:pointer">↻ Tải lại dữ liệu</button>'
     +'</div>';
@@ -5144,10 +5013,10 @@ function nipDashTable(){
     +'<th style="padding:7px 4px">Điểm</th>'
     +'<th style="padding:7px 4px;min-width:140px;text-align:left">Lưu ý</th></tr>';
   var rows='';
-  Object.keys(S).sort(function(a,b){ return (nipSkuOff(a)?1:0)-(nipSkuOff(b)?1:0) || (a<b?-1:a>b?1:0); }).forEach(function(sku){
-    var d=sk[sku]||{}, m=S[sku]; var sm=summ[sku]||{}; var off=nipSkuOff(sku);
+  Object.keys(S).forEach(function(sku){
+    var d=sk[sku]||{}, m=S[sku]; var sm=summ[sku]||{};
     if(f && nipNorm(sku+' '+d.name+' '+d.name_hscb).indexOf(f)<0) return;
-    if(fst==='off'){ if(!off) return; } else if(fst && (off || m.overall!==fst)) return;
+    if(fst && m.overall!==fst) return;
     var notesArr=(((NIP_DATA.notes||{})[sku])||[]);
     var noteTxt=notesArr.length ? nipEsc(notesArr[0].text).slice(0,90)+(notesArr[0].text.length>90?'…':'') : '';
     var claimHtml=nipClaimBadges(sm.claims);
@@ -5164,8 +5033,8 @@ function nipDashTable(){
       ? '<div style="cursor:pointer;font-size:11px" onclick="nipDetail(\''+sku+'\',\'safety\')" title="Bấm xem chi tiết kiểm nghiệm">'+nipStIcon(m.safety.st)+' <span style="opacity:.7">'+nipEsc((sm.test_latest.name||'').slice(0,16))+(sm.test_count>1?(' +'+(sm.test_count-1)):'')+'</span></div>'
       : '<span style="opacity:.5;cursor:pointer" onclick="nipDetail(\''+sku+'\',\'safety\')">⬜</span>';
 
-    rows+='<tr style="border-top:1px solid rgba(255,255,255,.08)'+(off?';opacity:.55':'')+'">'
-      +'<td style="padding:7px 8px"><b>'+sku+'</b>'+nipOffBadge(sku)+'<div style="font-size:11px;opacity:.8">'+nipEsc(d.name||d.name_hscb||'—')+'</div></td>'
+    rows+='<tr style="border-top:1px solid rgba(255,255,255,.08)">'
+      +'<td style="padding:7px 8px"><b>'+sku+'</b><div style="font-size:11px;opacity:.8">'+nipEsc(d.name||d.name_hscb||'—')+'</div></td>'
       +'<td style="text-align:center;padding:6px 4px">'+nipThumbBox(sku,sm.label_latest,'th')+'</td>'
       +'<td style="text-align:center;padding:6px 4px">'+hscbCell+'</td>'
       +'<td style="padding:6px 4px">'+nipVersionNote(sku)+'</td>'
@@ -5228,7 +5097,7 @@ function nipDetail(sku,mkey){
   if(mkey==='safety') extra=nipDetailSpec(mod);
   var docsHtml=nipDetailDocs(sku,mmeta.docTypes);
   box.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
-    +'<div style="font-weight:800;font-size:15px">'+sku+nipOffBadge(sku)+'</div><div style="font-size:12px;opacity:.8;flex:1">'+nipEsc(sk.name||'')+(sk.name_hscb?' · '+nipEsc(sk.name_hscb):'')+'</div>'
+    +'<div style="font-weight:800;font-size:15px">'+sku+'</div><div style="font-size:12px;opacity:.8;flex:1">'+nipEsc(sk.name||'')+(sk.name_hscb?' · '+nipEsc(sk.name_hscb):'')+'</div>'
     +'<button onclick="nipCloseModal()" style="font-size:16px;border:0;background:transparent;color:inherit;cursor:pointer;padding:4px 8px">✕</button></div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+tabs+'</div>'
     +'<div style="display:flex;gap:14px;flex-wrap:wrap">'
@@ -5397,7 +5266,7 @@ function nipDetailSpec(mod){
 /* ---------- SO SÁNH NIP (giữ chức năng cũ, bỏ qua _meta) ---------- */
 function nipRenderCompare(el){
   var sk=NIP_DATA.skus||{};
-  var opts=Object.keys(NIP_DATA.nip||{}).filter(function(s){return /^SKU-/.test(s);}).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+(nipSkuOff(s)?'  ⏸ (sẽ ngưng)':'')+'</option>'; }).join('');
+  var opts=Object.keys(NIP_DATA.nip||{}).filter(function(s){return /^SKU-/.test(s);}).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+'</option>'; }).join('');
   el.innerHTML='<div style="border-left:4px solid #0E7544;background:rgba(255,255,255,.03);padding:12px 14px;border-radius:8px"><div style="font-weight:700;margin-bottom:6px">🔬 So sánh NIP — Nhãn vs nguồn tham chiếu</div>'
     +'<div style="font-size:12px;opacity:.85;margin-bottom:10px">Chọn SKU để đối chiếu số liệu NIP trên <b>Nhãn</b> với <b>nguồn tham chiếu</b> (test report / HSCB). Dung sai theo 08_NIP_Rules.</div>'
     +'<select id="nipSkuPick" onchange="nipShowCompare(this.value)" style="width:100%;padding:9px;border-radius:8px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit;font-size:13px"><option value="">— Chọn SKU —</option>'+opts+'</select>'
@@ -5419,7 +5288,7 @@ var NIP_ENTRY_EXTRACT=null;           // kết quả AI đề xuất (nếu có)
 
 function nipRenderEntry(el){
   var sk=NIP_DATA.skus||{};
-  var opts=Object.keys(sk).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+(nipSkuOff(s)?'  ⏸ (sẽ ngưng)':'')+'</option>'; }).join('');
+  var opts=Object.keys(sk).sort().map(function(s){ return '<option value="'+s+'">'+s+' — '+(sk[s]?sk[s].name:'')+'</option>'; }).join('');
   NIP_ENTRY_FILE=null; NIP_ENTRY_EXTRACT=null;
   el.innerHTML='<div style="border-left:4px solid #C9B037;background:rgba(255,255,255,.03);padding:12px 14px;border-radius:8px">'
     +'<div style="font-weight:700;margin-bottom:6px">➕ Cập nhật tài liệu (upload → đúng folder Drive → ghi ngược Google Sheet)</div>'
@@ -6099,7 +5968,7 @@ function guide2RenderLegal(){
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   v5.4 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
+   v5.1 (2026-12) — 4 tab mới: 📅 Timeline SKU · ⚖️ Cập nhật luật · 🎯 Tác động · 🩺 Hệ thống
    Toàn bộ dữ liệu lấy từ Google Sheet qua GAS (DB là nguồn gốc). Cần GAS: DGM_Pipeline_GAS.gs + DGM_Timeline_GAS.gs.
    Ghi/sửa cần mật khẩu biên tập cấp 2 (hỏi 1 lần/phiên).
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -6136,7 +6005,7 @@ async function v5RenderTimeline(el){
     var s=j.summary||{};
     var rows=(j.items||[]).sort(function(a,b){return ({fail:0,warn:1,ok:2})[a.worst]-({fail:0,warn:1,ok:2})[b.worst];}).map(function(x){
       return '<tr onclick="V5_TL_SKU=\''+x.sku.id+'\';nipSub(\'timeline\')" style="cursor:pointer;border-top:1px solid rgba(255,255,255,.08)">'
-        +'<td style="padding:6px"><span style="color:'+V5_LV[x.worst]+'">●</span> <b>'+v5Esc(x.sku.id)+'</b></td><td style="padding:6px">'+v5Esc(x.sku.name)+nipOffBadge(x.sku.id)+'</td>'
+        +'<td style="padding:6px"><span style="color:'+V5_LV[x.worst]+'">●</span> <b>'+v5Esc(x.sku.id)+'</b></td><td style="padding:6px">'+v5Esc(x.sku.name)+'</td>'
         +'<td style="padding:6px;font-size:11px">'+x.alerts.map(function(a){return (a.level==='fail'?'🔴 ':'🟡 ')+v5Esc(a.msg);}).join('<br>')+'</td><td style="padding:6px;font-size:11px;opacity:.7">'+v5Esc(x.last)+'</td></tr>';
     }).join('');
     el.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'
@@ -6155,7 +6024,7 @@ async function v5RenderTimeline(el){
       +(e.url?'<a href="'+v5Esc(e.url)+'" target="_blank" style="font-size:11px">mở file</a> ':'')
       +(e.source==='23_Timeline_Events'&&e.id?'<a href="#" onclick="v5TlDel(\''+e.id+'\');return false" style="font-size:10px;color:#e06">xoá</a>':'')+'</div></div>';
   }).join('')||'<div style="opacity:.6;padding:10px">Chưa có sự kiện.</div>';
-  el.innerHTML=v5Btn('← Tất cả SKU','V5_TL_SKU=\'\';nipSub(\'timeline\')')+'<div style="font-weight:700;font-size:15px;margin:10px 0 4px">'+v5Esc(j.sku.id)+' · '+v5Esc(j.sku.name)+nipOffBadge(j.sku.id)+'</div>'
+  el.innerHTML=v5Btn('← Tất cả SKU','V5_TL_SKU=\'\';nipSub(\'timeline\')')+'<div style="font-weight:700;font-size:15px;margin:10px 0 4px">'+v5Esc(j.sku.id)+' · '+v5Esc(j.sku.name)+'</div>'
     +(j.alerts||[]).map(function(a){return v5Card(V5_LV[a.level],v5Esc(a.msg));}).join('')
     +'<div style="border:1px dashed var(--border,#2a3f55);border-radius:8px;padding:8px;margin:8px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center">'
     +'<input type="date" id="tlDate" style="padding:5px;border-radius:5px;border:1px solid var(--border,#2a3f55);background:rgba(0,0,0,.2);color:inherit">'
